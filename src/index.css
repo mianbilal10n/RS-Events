@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FAF8F3;
+  --color-beige: #F6F4EF;
+  --color-white: #FFFFFF;
+  --color-black: #0A0A0A;
+  --color-gold: #B8963E;
+  --color-gold-light: #D4B45C;
+  --color-soft-gray: #6B6B6B;
+  --color-divider: #E5E2DA;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-editorial: "Playfair Display", Georgia, serif;
+  --font-sans: "Jost", system-ui, -apple-system, sans-serif;
+  --font-script: "Allura", cursive;
+  --font-urdu: "Noto Nastaliq Urdu", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF8F3;
+    color: #0A0A0A;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FAF8F3;
+    color: #0A0A0A;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  [dir="rtl"] .font-urdu-body {
+    font-family: var(--font-urdu);
+    line-height: 2.15;
+  }
+
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] h4 {
+    font-family: var(--font-urdu);
+    line-height: 1.95;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-sans-body {
+  font-family: var(--font-sans);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-urdu {
+  font-family: var(--font-urdu);
+  line-height: 2.1;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Custom hairline & editorial helpers */
+.text-outline-gold {
+  -webkit-text-stroke: 1px #B8963E;
+  color: transparent;
+}
+
+.text-outline-dark {
+  -webkit-text-stroke: 1px #0A0A0A;
+  color: transparent;
+}
+
+.focus-ring-gold:focus-visible {
+  outline: 2px solid #B8963E;
+  outline-offset: 3px;
+}

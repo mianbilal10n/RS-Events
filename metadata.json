@@ -1,0 +1,8 @@
+{
+  "name": "RS Events",
+  "description": "Discover RS Events for elegant wedding decoration, floral styling and beautiful event setups. Explore decoration ideas and request a customized quotation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
